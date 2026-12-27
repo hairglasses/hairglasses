@@ -4,10 +4,15 @@ Agent infrastructure engineer: harnesses, coordination primitives, isolation, an
 
 ## Start here
 
-Two larger systems:
+Three larger systems:
 
-- [fleet-control-rpc](https://github.com/hairglasses-oss/fleet-control-rpc) - a typed Go control plane for a fleet of agent hosts: controller RPC service, mesh discovery, relay and a probe suite. 50,001 lines of Go and 53,269 lines of Go tests in 292 test files at the first public commit.
+- [fleet-control-rpc](https://github.com/hairglasses-oss/fleet-control-rpc) - a typed Go control plane for a fleet of agent hosts: controller RPC service, mesh discovery, relay and a probe suite. The test suite is larger than the code.
 - [agent-eval-bench](https://github.com/hairglasses-oss/agent-eval-bench) - scores a change to an agent harness against a fixed task set with exact paired statistics and red controls that fail closed. The shipped agents are scripted, so it measures the harness and not a model.
+- [agent-sdk-harness](https://github.com/hairglasses-oss/agent-sdk-harness) - a small planner, workers and reviewer harness on the Claude Agent SDK in TypeScript, with a default-deny tool gate, a budget guard and tests that run offline.
+
+One isolation tool:
+
+- [sandbox-run](https://github.com/hairglasses-oss/sandbox-run) - a rootless Linux sandbox runner for untrusted commands: namespaces, seccomp and fail-closed profiles, with an escape test suite.
 
 Four small primitives:
 
@@ -30,4 +35,4 @@ Four small primitives:
 
 ## How I build
 
-Every check gets a test that fails on bad input first, checks fail closed when they cannot run, and changes land only through pull requests. Agents do much of the typing, under guards I design.
+Every check gets a test that fails on bad input first, checks fail closed when they cannot run, and in the code repositories changes after the first commit land through pull requests. Agents do much of the typing, under guards I design.
